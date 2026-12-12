@@ -1,4 +1,4 @@
-import { SignedIn, UserButton } from "@clerk/nextjs";
+import { Show,  UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { FilePlus2 } from "lucide-react";
@@ -11,28 +11,28 @@ function Header() {
         Chat to <span className="text-sky-600">PDF</span>
       </Link>
 
-      <SignedIn>
+      <Show when="signed-in">
         <div className="flex items-center space-x-2">
-          <Button asChild variant="link" className="hidden md:flex"> 
+          <Button asChild variant="link" className="hidden md:flex">
             <Link href="/dashboard/upgrade">Pricing</Link>
           </Button>
 
-          <Button asChild variant="outline" className=""> 
+          <Button asChild variant="outline" className="">
             <Link href="/dashboard">My Documents</Link>
           </Button>
 
-          <Button asChild variant="outline" className="border-sky-600"> 
+          <Button asChild variant="outline" className="border-sky-600">
             <Link href="/dashboard/upload">
-              <FilePlus2 className="text-sky-600" /> 
+              <FilePlus2 className="text-sky-600" />
             </Link>
           </Button>
 
           {/* Upgrade Button */}
-    <UpgradeButton />
+          <UpgradeButton />
 
           <UserButton />
         </div>
-      </SignedIn>
+      </Show>
     </div>
   );
 }

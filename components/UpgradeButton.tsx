@@ -1,6 +1,6 @@
 "use client";
 
-import useSubscription from "@/lib/hooks/useSubscription";
+// import useSubscription from "@/lib/hooks/useSubscription";
 import { useTransition } from "react";
 import { Button } from "./ui/button";
 import Link from "next/link";
@@ -9,7 +9,7 @@ import { createStripePortal } from "@/actions/createStripePortal";
 import { useRouter } from "next/navigation";
 
 function UpgradeButton() {
-  const { hasActiveMembership, loading } = useSubscription();
+  // const { hasActiveMembership, loading } = useSubscription();
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
@@ -20,23 +20,23 @@ function UpgradeButton() {
     });
   };
 
-  if (!hasActiveMembership && !loading) {
-    return (
-      <Button asChild variant="default" className="border-sky-600">
-        <Link href="/dashboard/upgrade">
-          Upgrade <StarIcon className="ml-3 fill-sky-600 text-white" />
-        </Link>
-      </Button>
-    );
-  }
+  // if (!hasActiveMembership && !loading) {
+  //   return (
+  //     <Button asChild variant="default" className="border-sky-600">
+  //       <Link href="/dashboard/upgrade">
+  //         Upgrade <StarIcon className="ml-3 fill-sky-600 text-white" />
+  //       </Link>
+  //     </Button>
+  //   );
+  // }
 
-  if (loading) {
-    return (
-      <Button variant="default" className="border-sky-600">
-        <Loader2Icon className="animate-spin" />
-      </Button>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <Button variant="default" className="border-sky-600">
+  //       <Loader2Icon className="animate-spin" />
+  //     </Button>
+  //   );
+  // }
 
   return (
     <Button

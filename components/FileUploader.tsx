@@ -1,8 +1,9 @@
 "use client";
 
 import { useToast } from "@/lib/hooks/use-toast";
-import useSubscription from "@/lib/hooks/useSubscription";
-import useUpload, { StatusText } from "@/lib/hooks/useUpload";
+// import useSubscription from "@/lib/hooks/useSubscription";
+import useUpload, { StatusText } from "@/lib/hooks/useUploadConvex";
+// import useUpload, { StatusText } from "@/lib/hooks/useUpload";
 import {
   CheckCircleIcon,
   CircleArrowDown,
@@ -16,7 +17,7 @@ import { useDropzone } from "react-dropzone";
 
 function FileUploader() {
   const { progress, status, fileId, handleUpload } = useUpload();
-  const { isOverFileLimit, filesLoading } = useSubscription();
+  // const { isOverFileLimit, filesLoading } = useSubscription();
   const router = useRouter();
   const { toast } = useToast();
 
@@ -24,31 +25,33 @@ function FileUploader() {
     async (acceptedFiles: File[]) => {
       // Do something with the files
       const file = acceptedFiles[0];
-      console.log("Debug 1 >", !isOverFileLimit, !filesLoading);
+      // console.log("Debug 1 >", !isOverFileLimit, !filesLoading);
       if (file) {
-        if (!isOverFileLimit && !filesLoading) {
-          await handleUpload(file);
-        } else {
-          toast({
-            variant: "destructive",
-            title: "Free plan file Limit Reached",
-            description:
-              "You have reached the maximum number of files allowed for your account, Plase upgrade to add more documents.",
-          });
-        }
+        await handleUpload(file);
+        // if (!isOverFileLimit && !filesLoading) {
+        //   await handleUpload(file);
+        // } else {
+        //   toast({
+        //     variant: "destructive",
+        //     title: "Free plan file Limit Reached",
+        //     description:
+        //       "You have reached the maximum number of files allowed for your account, Plase upgrade to add more documents.",
+        //   });
+        // }
       } else {
         // TODO: do nothing
         // toast...
         return;
       }
     },
-    [handleUpload, isOverFileLimit, filesLoading, toast],
+    [handleUpload, toast],
   );
 
   useEffect(() => {
-    if (fileId) {
-      router.push(`/dashboard/files/${fileId}`);
-    }
+    // TODO:
+    // if (fileId) {
+    //   router.push(`/dashboard/files/${fileId}`);
+    // }
   }, [fileId, router]);
 
   const statusIcons: {

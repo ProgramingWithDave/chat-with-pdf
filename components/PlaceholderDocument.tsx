@@ -6,27 +6,27 @@ import { Button } from "./ui/button"
 import useSubscription from "@/lib/hooks/useSubscription"
 
 function PlaceholderDocument() {
-    const { isOverFileLimit } = useSubscription()
+    // const { isOverFileLimit } = useSubscription()
     const router = useRouter()
 
     const handleClick = () => {
         // Check if user is free tier and if they over the file limit, push to the upgrade page
-        if (isOverFileLimit) {
-            router.push("/dashboard/upgrade")
-       } else {
-        router.push("/dashboard/upload")
-       }
+    //     if (isOverFileLimit) {
+    //         router.push("/dashboard/upgrade")
+    //    } else {
+    //     router.push("/dashboard/upload")
+    //    }
     }
     return (
         <Button onClick={handleClick} className="flex flex-col items-center w-64 h-80 rounded-xl bg-gray-200 drop-shadow-md text-gray-400">
-            {isOverFileLimit ? (
+            {/* {isOverFileLimit ? (
                 <FrownIcon className="h-16 w-16" />
             ) : (
                 <PlusCircleIcon className="h-16 w-16" />
             )}
-           
+            */}
 
-            <p className="font-semibold">{isOverFileLimit ? "Upgrade to add more documents" : ">Add a document"}</p>
+            {/* <p className="font-semibold">{isOverFileLimit ? "Upgrade to add more documents" : ">Add a document"}</p> */}
         </Button>
     )
 }

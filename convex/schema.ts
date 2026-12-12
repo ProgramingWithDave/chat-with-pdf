@@ -8,9 +8,14 @@ export default defineSchema({
         // Firebase Storage URL (or new Convex storage ID)
         fileName: v.string(),
         fileSize: v.number(), // in bytes
+        fileType: v.string(),
+       
+        embeddingStatus: v.union(
+            v.literal("pending")
+        ),
         fileStorageRef: v.string(),
         // Pinecone namespace for this specific document
-        pineconeNamespace: v.string(),
+        pineconeNamespace: v.optional(v.string()),
         // Total questions asked against this doc (for freemium limit: 2 free / 20 pro)
         questionCount: v.number(),
         createdAt: v.number(), // timestamp
@@ -21,6 +26,7 @@ export default defineSchema({
     chat: defineTable({
         // Reference to the pdfFile document
         fileId: v.id("pdfFile"),
+       
         userId: v.string(),
         // 'user' or 'assistant' (or 'system')
         role: v.union(v.literal("user"), v.literal("ai")),
