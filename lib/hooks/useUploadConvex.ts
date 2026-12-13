@@ -60,9 +60,10 @@ function useUpload() {
 
         try {
             // step 1. get upload url from convex 
+            setStatus(StatusText.UPLOADED);
             const uploadUrl = await generateUploadUrl();
             const storageId = await uploadWithProgress(uploadUrl, file, setProgress);
-            setStatus(StatusText.UPLOADED);
+            
             console.log("1.storage Id:", storageId);
             // 2. create file in convex
             setStatus(StatusText.SAVING);
@@ -84,7 +85,10 @@ function useUpload() {
             }
             console.log("2.file Id:", result.fileId);
             // 3. generate embedding
-            // await generateEmbedding(result.fileId)
+            setStatus(StatusText.GENERATING)
+            await generateEmbedding(result.fileId)
+
+
             setFileId(result.fileId)
         } catch (err) {
             console.error("Error uploading file", err);

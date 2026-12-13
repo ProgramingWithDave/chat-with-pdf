@@ -3,7 +3,7 @@
 import { useToast } from "@/lib/hooks/use-toast";
 // import useSubscription from "@/lib/hooks/useSubscription";
 import useUpload, { StatusText } from "@/lib/hooks/useUploadConvex";
-// import useUpload, { StatusText } from "@/lib/hooks/useUpload";
+
 import {
   CheckCircleIcon,
   CircleArrowDown,
@@ -49,9 +49,9 @@ function FileUploader() {
 
   useEffect(() => {
     // TODO:
-    // if (fileId) {
-    //   router.push(`/dashboard/files/${fileId}`);
-    // }
+    if (fileId) {
+      router.push(`/dashboard/files/${fileId}`);
+    }
   }, [fileId, router]);
 
   const statusIcons: {

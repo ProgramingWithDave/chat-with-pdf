@@ -63,3 +63,22 @@ export const createFile = mutation({
     //       });
     }
 })
+
+export const getFileDownloadUrl = query({
+    args: {
+        fileId: v.id("_storage"),
+        userId: v.string()
+    },
+    handler: async (ctx, args) => {
+        const identity = await ctx.auth.getUserIdentity();
+       
+        if (!identity) {
+            return null
+        }
+        const userId = identity.subject;
+        if(args.userId !== userId) {
+            return null
+        }
+        return await ctx.storage.getUrl(args.fileId)
+    }
+})

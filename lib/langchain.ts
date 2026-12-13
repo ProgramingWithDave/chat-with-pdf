@@ -12,7 +12,10 @@ import { PineconeStore } from "@langchain/pinecone";
 import { PineconeConflictError } from "@pinecone-database/pinecone/dist/errors";
 import { Index, RecordMetadata } from "@pinecone-database/pinecone";
 import { auth } from "@clerk/nextjs/server";
-import { adminDb } from "@/firebase/firebaseAdmin";
+
+import convex from "./convexHttpsClient";
+import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
 
 // initialize the OpenAi model with API key and model name
 const model = new ChatOpenAI({
@@ -58,15 +61,15 @@ export async function generateDocs(docId: string) {
     throw new Error("user not found");
   }
 
-  console.log("--- fetching the download URL from firebase... ---");
-  const firebaseRef = await adminDb
-    .collection("users")
-    .doc(userId)
-    .collection("files")
-      .doc(docId)
-        .get();
-    
-    const downloadUrl = firebaseRef.data()?.downloadUrl
+  console.log("--- fetching the download URL from Convex... ---");
+  
+  
+
+    const downloadUrl = await convex.query(api.pdfFiles.getFileDownloadUrl, {
+      fileId: docId as Id<"_storage">,
+      userId
+    })
+
     if (!downloadUrl) {
         throw new Error("Download URL not found")
     }

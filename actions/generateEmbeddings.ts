@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache"
 
 
 export async function generateEmbedding(docId: string) {
-    auth().protect()
+    await auth.protect();
     
     // turn a PDF into embeddings [0.012343, 0.2345]
     await generateEmbeddingsInPineconeVectorStore(docId)
