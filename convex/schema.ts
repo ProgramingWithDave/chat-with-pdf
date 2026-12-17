@@ -13,7 +13,7 @@ export default defineSchema({
         embeddingStatus: v.union(
             v.literal("pending")
         ),
-        fileStorageRef: v.string(),
+        fileStorageRef: v.id("_storage"),
         // Pinecone namespace for this specific document
         pineconeNamespace: v.optional(v.string()),
         // Total questions asked against this doc (for freemium limit: 2 free / 20 pro)
@@ -22,6 +22,7 @@ export default defineSchema({
     })
         .index("by_user", ["userId"])
         .index("by_user_and_created", ["userId", "createdAt"]),
+      
 
     chat: defineTable({
         // Reference to the pdfFile document

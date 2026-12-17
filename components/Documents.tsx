@@ -1,16 +1,18 @@
 import { auth } from "@clerk/nextjs/server"
 import PlaceholderDocument from "./PlaceholderDocument"
-import { adminDb } from "@/firebase/firebaseAdmin"
+
 import Document from "./Document"
 
 async function Documents() {
-  // auth().protect()
+  auth.protect()
 
   const {userId} = await auth()
 
   if (!userId) {
     throw new Error("User not found")
   }
+  // fecth files
+  
 
   // const documentSnapshot = await adminDb.collection("users").doc(userId).collection("files").orderBy("createdAt", "desc").get()
 

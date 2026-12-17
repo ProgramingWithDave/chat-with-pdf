@@ -54,7 +54,7 @@ async function fetchMessagesFromDB(docId: string) {
   return chatHistory
 }
 
-export async function generateDocs(docId: string) {
+export async function generateDocs(docId: Id<"pdfFile">) {
   const { userId } = await auth();
 
   if (!userId) {
@@ -64,11 +64,13 @@ export async function generateDocs(docId: string) {
   console.log("--- fetching the download URL from Convex... ---");
   
   
-
+  console.log("The docId: ", docId)
     const downloadUrl = await convex.query(api.pdfFiles.getFileDownloadUrl, {
-      fileId: docId as Id<"_storage">,
+      fileId: docId,
       userId
     })
+
+    console.log("The docId: ", downloadUrl)
 
     if (!downloadUrl) {
         throw new Error("Download URL not found")
@@ -108,7 +110,7 @@ async function namespaceExists(
   return namespaces?.[namespace] !== undefined;
 }
 
-export async function generateEmbeddingsInPineconeVectorStore(docId: string) {
+export async function generateEmbeddingsInPineconeVectorStore(docId: Id<"pdfFile">) {
   const { userId } = await auth();
 
   if (!userId) {

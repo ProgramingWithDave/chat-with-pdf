@@ -1,5 +1,6 @@
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import { Id } from "./_generated/dataModel";
 
 // MUTATION: URL the browser uploads the PDF bytes to
 export const generateUploadUrl = mutation({
@@ -23,10 +24,10 @@ export const createFile = mutation({
     args: {
         storageId: v.id("_storage"), fileName: v.string()
     },
-    handler: async (ctx, {fileName, storageId}) => {
+    handler: async (ctx, { fileName, storageId }) => {
         const identity = await ctx.auth.getUserIdentity();
         if (!identity) {
-            throw new Error("Not authenticated");
+            return { success: false, fileId: null, message: "Authorization error" }
         }
         const userId = identity.subject;
         const meta = await ctx.db.system.get(storageId);
@@ -34,11 +35,13 @@ export const createFile = mutation({
         const reject = async (message: string) => {
             await ctx.storage.delete(storageId);
             return { success: false as const, message, fileId: null };
-          };
+        };
 
-          if (meta?.contentType !== "application/pdf") return await reject("Only PDF files are supported.");
+        if (meta?.contentType !== "application/pdf") {
+            return { success: false, fileId: null, message: "Only PDF files are supported." }
+        }
 
-          const fileId = await ctx.db.insert("pdfFile", {
+        const fileId = await ctx.db.insert("pdfFile", {
             userId,
             fileName,
             fileSize: meta.size,
@@ -47,38 +50,52 @@ export const createFile = mutation({
             questionCount: 0,
             createdAt: Date.now(),
             fileStorageRef: storageId,
-           
-          });
-          return { success: false as const, fileId: fileId, message: "Successful." };
-    //       const fileId = await ctx.db.insert("pdfFile", {
-    //         userId,
-    //         fileName,
-    //         fileSize: meta.size,
-    //         fileType: meta?.contentType || "N/A",
-    //         storageId: storageId,
-    //         embeddingStatus: "pending",
-    //         questionCount: 0,
-    //         createdAt: Date.now(),
-    //         fileStorageRef: storageId
-    //       });
+
+        });
+        return { success: true as const, fileId: fileId, message: "Successful." };
+        //       const fileId = await ctx.db.insert("pdfFile", {
+        //         userId,
+        //         fileName,
+        //         fileSize: meta.size,
+        //         fileType: meta?.contentType || "N/A",
+        //         storageId: storageId,
+        //         embeddingStatus: "pending",
+        //         questionCount: 0,
+        //         createdAt: Date.now(),
+        //         fileStorageRef: storageId
+        //       });
     }
 })
 
 export const getFileDownloadUrl = query({
     args: {
-        fileId: v.id("_storage"),
+        fileId: v.id("pdfFile"),
         userId: v.string()
     },
     handler: async (ctx, args) => {
-        const identity = await ctx.auth.getUserIdentity();
-       
-        if (!identity) {
+        // get file by id
+        const file = await ctx.db.get("pdfFile", args.fileId );
+        // const pdf = await ctx.db.query()
+
+        if (!file) {
+            console.error("Couldn't find the Document")
             return null
         }
-        const userId = identity.subject;
-        if(args.userId !== userId) {
+
+        if (!file.fileStorageRef) {
+            console.error("Document missing file reference")
             return null
         }
-        return await ctx.storage.getUrl(args.fileId)
+
+        const downloadUrl = await ctx.storage.getUrl(file.fileStorageRef)
+
+        console.log("DownloadUrl: "), downloadUrl
+        if (!downloadUrl) {
+            console.error("Storage ID is not correct.")
+            return null
+        }
+        return downloadUrl
     }
 })
+
+
